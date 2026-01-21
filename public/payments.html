@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Payments</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7faff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid white;
+      padding: 0.4rem 0.8rem;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    nav button:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #004080;
+    }
+    .balance {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 0.6rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 500;
+      color: #003366;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    form button {
+      margin-top: 12px;
+      padding: 0.6rem 1.2rem;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    form button:hover {
+      background-color: #0059b3;
+    }
+    .message {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fee Payments</h1>
+    <nav>
+      <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button onclick="window.location.href='profile.html'">Profile</button>
+      <button onclick="window.location.href='courses.html'">Courses</button>
+      <button onclick="window.location.href='attendance.html'">Attendance</button>
+      <button onclick="window.location.href='gradebook.html'">Gradebook</button>
+      <button onclick="window.location.href='timetable.html'">Timetable</button>
+      <button onclick="window.location.href='payments.html'">Payments</button>
+      <button onclick="window.location.href='documents.html'">Documents</button>
+      <button onclick="window.location.href='notes.html'">Notes</button>
+      <button onclick="window.location.href='notices.html'">Notices</button>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Your Fee Status</h2>
+    <div class="balance" id="balance"></div>
+    <div class="message" id="paymentMessage"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="paymentTableBody"></tbody>
+    </table>
+    <h3>Make a Payment</h3>
+    <form id="paymentForm">
+      <label for="amount">Amount</label>
+      <input type="number" id="amount" step="0.01" min="0" required />
+      <label for="method">Method</label>
+      <select id="method" required>
+        <option value="Cash">Cash</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Mobile Payment">Mobile Payment</option>
+      </select>
+      <button type="submit">Pay</button>
+    </form>
+  </div>
+  <script src="js/payments.js"></script>
+</body>
+</html>

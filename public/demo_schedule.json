@@ -1,0 +1,39 @@
+{
+  "schedule": [
+    {
+      "name": "Programming",
+      "day_of_week": "Monday",
+      "start_time": "09:00",
+      "end_time": "10:30",
+      "room": "Room 101"
+    },
+    {
+      "name": "Calculus",
+      "day_of_week": "Tuesday",
+      "start_time": "11:00",
+      "end_time": "12:30",
+      "room": "Room 212"
+    },
+    {
+      "name": "English",
+      "day_of_week": "Wednesday",
+      "start_time": "14:00",
+      "end_time": "15:30",
+      "room": "Room 103"
+    },
+    {
+      "name": "Data Structures",
+      "day_of_week": "Thursday",
+      "start_time": "10:00",
+      "end_time": "11:30",
+      "room": "Room 104"
+    },
+    {
+      "name": "History",
+      "day_of_week": "Friday",
+      "start_time": "13:00",
+      "end_time": "14:30",
+      "room": "Room 105"
+    }
+  ]
+}

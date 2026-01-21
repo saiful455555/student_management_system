@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0ecff, #f3f9ff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid white;
+      padding: 0.4rem 1rem;
+      color: white;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    nav button:hover {
+      background-color: white;
+      color: #004080;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    main h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    main p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .cta {
+      display: flex;
+      gap: 1rem;
+    }
+    .cta button {
+      background-color: #004080;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .cta button:hover {
+      background-color: #0059b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+    <nav>
+      <button onclick="window.location.href='login.html'">Login</button>
+      <button onclick="window.location.href='signup.html'">Sign Up</button>
+    </nav>
+  </header>
+  <main>
+    <h2>Welcome to the Student Management System</h2>
+    <p>
+      Manage your academic life effortlessly. Sign up to create your academic profile, register for courses, track your attendance, view grades, and much more. If you already have an account, simply log in.
+    </p>
+    <div class="cta">
+      <button onclick="window.location.href='signup.html'">Get Started</button>
+      <button onclick="window.location.href='login.html'">Login</button>
+    </div>
+  </main>
+</body>
+</html>

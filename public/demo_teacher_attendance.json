@@ -1,0 +1,12 @@
+{
+  "attendance": [
+    { "course_id": 1, "date": "2026-01-21", "user_id": 101, "first_name": "Alice", "last_name": "Smith", "status": "Present", "excuse": "" },
+    { "course_id": 1, "date": "2026-01-21", "user_id": 102, "first_name": "Bob", "last_name": "Johnson", "status": "Absent", "excuse": "" },
+    { "course_id": 1, "date": "2026-01-21", "user_id": 103, "first_name": "Charlie", "last_name": "Davis", "status": "Excused", "excuse": "Medical" },
+    { "course_id": 1, "date": "2026-01-20", "user_id": 101, "first_name": "Alice", "last_name": "Smith", "status": "Present", "excuse": "" },
+    { "course_id": 1, "date": "2026-01-20", "user_id": 102, "first_name": "Bob", "last_name": "Johnson", "status": "Present", "excuse": "" },
+
+    { "course_id": 2, "date": "2026-01-21", "user_id": 201, "first_name": "David", "last_name": "Miller", "status": "Present", "excuse": "" },
+    { "course_id": 2, "date": "2026-01-21", "user_id": 202, "first_name": "Eve", "last_name": "Taylor", "status": "Absent", "excuse": "Family" }
+  ]
+}

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard</title>
+
+  <!-- ✅ use merged dashboard css -->
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- ✅ small teacher-only styles (minimal) -->
+  <style>
+    /* teacher layout helpers (keeps your dashboard.css untouched) */
+    .teacher-topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      flex-wrap:wrap;
+      margin-bottom:0.75rem;
+    }
+    .teacher-layout{
+      margin-top:1rem;
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:1rem;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .teacher-layout{grid-template-columns:1fr}
+    }
+
+    /* teacher cards */
+    .card-grid.teacher-cards{margin-top:0.75rem}
+    .course-card{
+      background:white;
+      padding:0.9rem;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .course-card .meta{color:var(--muted);font-size:0.875rem}
+    .course-actions{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+    .action{
+      background:var(--primary);
+      color:white;
+      border:none;
+      padding:6px 10px;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:0.9rem;
+      margin-top:0;
+    }
+    .action:hover{background:#0059b3}
+
+    /* upcoming */
+    .upcoming-card{
+      background:#fff;
+      border-radius:8px;
+      border:1px solid #eef3ff;
+      padding:0.75rem;
+      box-shadow:0 2px 6px rgba(2,6,23,0.06);
+    }
+    .upcoming-list{padding-left:0;list-style:none;margin-top:0.6rem}
+    .upcoming-list li{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0.6rem;
+      border-radius:8px;
+      border:1px solid #eef3ff;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      margin-bottom:0.6rem;
+      cursor:pointer;
+    }
+    .upcoming-list li small{display:block;color:var(--muted);font-size:0.85rem;margin-top:4px}
+
+    /* badges */
+    .schedule-badge{
+      padding:0.25rem 0.6rem;
+      border-radius:999px;
+      font-weight:700;
+      font-size:0.82rem;
+      color:#fff;
+      display:inline-block;
+    }
+    .schedule-badge.today{background:#2e7d32}
+    .schedule-badge.tomorrow{background:#f59e0b}
+    .schedule-badge.future{background:#6b7280}
+
+    /* simple pulse */
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,125,50,0.35)}70%{box-shadow:0 0 0 10px rgba(46,125,50,0)}100%{box-shadow:0 0 0 0 rgba(46,125,50,0)}}
+    .schedule-badge.today{animation:pulse 1.8s infinite}
+
+    /* modal (reuses your .modal styles but ensures centered) */
+    .modal{align-items:center;justify-content:center}
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Teacher Dashboard</h1>
+    <nav>
+      <!-- keep as links for teacher side -->
+      <button onclick="window.location.href='teacher_dashboard.html'">Courses</button>
+      <button onclick="window.location.href='teacher_documents.html'">Documents</button>
+      <button onclick="window.location.href='teacher_reports.html'">Reports</button>
+      <button onclick="window.location.href='teacher_timetable.html'">Timetable</button>
+      <button onclick="window.location.href='notes.html'">Notes</button>
+      <button onclick="window.location.href='notices.html'">Notices</button>
+      <button onclick="window.location.href='teacher_student_results.html'">Student Results</button>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="teacher-topbar">
+      <h2 style="margin:0;color:var(--primary)">Your Courses</h2>
+
+      <div class="controls">
+        <input id="searchCourse" type="text" placeholder="Search courses or code" />
+        <select id="filterDay">
+          <option value="">All days</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+          <option>Sunday</option>
+        </select>
+
+        <button id="toggleView" class="submit-btn" type="button" style="margin-top:0">Cards</button>
+        <button id="exportCsv" class="submit-btn" type="button" style="margin-top:0">Export</button>
+      </div>
+    </div>
+
+    <!-- stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="totalCourses">-</div>
+        <div class="stat-label">Total Courses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="todayClasses">-</div>
+        <div class="stat-label">Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="pendingGrading">-</div>
+        <div class="stat-label">Pending Grading</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="upcomingCount">-</div>
+        <div class="stat-label">Upcoming</div>
+      </div>
+    </div>
+
+    <div class="teacher-layout">
+      <div>
+        <table id="coursesTable">
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>Course Name</th>
+              <th>Schedule</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div id="cardGrid" class="card-grid teacher-cards hidden" aria-hidden="true"></div>
+      </div>
+
+      <div>
+        <div class="upcoming-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <h3 style="margin:0;color:var(--primary)">Upcoming Classes</h3>
+            <div style="display:flex;align-items:center;gap:0.5rem">
+              <label style="font-size:0.85rem;color:var(--muted)">
+                <input id="autoRefresh" type="checkbox" style="margin-right:6px">Auto-refresh
+              </label>
+              <button id="upcomingRefresh" class="submit-btn" type="button" style="margin-top:0">⟳</button>
+            </div>
+          </div>
+
+          <ul class="upcoming-list" id="teacherUpcoming">
+            <li>Loading…</li>
+          </ul>
+
+          <div style="margin-top:0.5rem">
+            <a href="teacher_timetable.html">View full timetable</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="courseModal">
+    <div class="modal-content">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+        <h2 id="courseModalTitle" style="margin:0">Course Details</h2>
+        <button class="close-btn" id="closeCourseModal" type="button">&times;</button>
+      </div>
+
+      <p id="courseModalSchedule"></p>
+      <p id="courseModalRoom"></p>
+      <p id="courseModalDesc"></p>
+
+      <div style="margin-top:0.5rem">
+        <a id="openAttendance" href="#">Open Attendance</a>
+        •
+        <a id="openGradebook" href="#">Open Gradebook</a>
+        •
+        <a id="openAnalytics" href="#">View Analytics</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics modal -->
+  <div class="modal" id="analyticsModal" style="display:none;align-items:center;justify-content:center;">
+    <div class="modal-content" style="max-width:920px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem">
+        <h2 id="analyticsTitle" style="margin:0">Attendance Analytics</h2>
+        <button class="close-btn" id="closeAnalyticsModal" type="button">&times;</button>
+      </div>
+
+      <div id="analyticsSummary" style="margin-top:8px;color:var(--muted)"></div>
+
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <label style="font-size:0.9rem">Range:
+          <input id="analyticsStart" type="date"> to <input id="analyticsEnd" type="date">
+        </label>
+        <button id="analyticsRefresh" class="submit-btn">Refresh</button>
+        <button id="analyticsExportCSV" class="submit-btn">Export CSV</button>
+        <button id="analyticsExportJSON" class="submit-btn">Export JSON</button>
+      </div>
+
+      <div style="margin-top:12px">
+        <canvas id="analyticsChart" width="800" height="180" style="max-width:100%"></canvas>
+      </div>
+
+      <table id="analyticsTable" style="width:100%;margin-top:8px;border-collapse:collapse">
+        <thead><tr><th>Student</th><th>Present</th><th>Absent</th><th>Excused</th><th>Total</th><th>%</th></tr></thead>
+        <tbody id="analyticsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/teacher_dashboard.js"></script>
+</body>
+</html>

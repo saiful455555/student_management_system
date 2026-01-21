@@ -1,0 +1,99 @@
+{
+  "students": [
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.5,
+      "semester": "Fall 2024",
+      "courses": [
+        { "code": "CSC101", "name": "Programming", "grade": 85, "credits": 3 },
+        { "code": "MAT201", "name": "Calculus", "grade": 78, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.8,
+      "semester": "Spring 2025",
+      "courses": [
+        { "code": "CSC101", "name": "Programming", "grade": 92, "credits": 3 },
+        { "code": "ENG101", "name": "English", "grade": 88, "credits": 3 },
+        { "code": "MAT201", "name": "Calculus", "grade": 83, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 2.9,
+      "semester": "Fall 2026",
+      "courses": [
+        { "code": "PHY101", "name": "Physics", "grade": 65, "credits": 3 },
+        { "code": "CSC102", "name": "Data Structures", "grade": 70, "credits": 3 },
+        { "code": "ALGO", "name": "Algorithms", "grade": 75, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.2,
+      "semester": "Spring 2023",
+      "courses": [
+        { "code": "CSC101", "name": "Programming", "grade": 80, "credits": 3 },
+        { "code": "PSY101", "name": "Psychology", "grade": 85, "credits": 3 },
+        { "code": "MAT202", "name": "Linear Algebra", "grade": 70, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.9,
+      "semester": "Summer 2024",
+      "courses": [
+        { "code": "CSC101", "name": "Programming", "grade": 95, "credits": 3 },
+        { "code": "TOC", "name": "Theory of Computation", "grade": 90, "credits": 3 },
+        { "code": "CHE101", "name": "Chemistry", "grade": 85, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.0,
+      "semester": "Summer 2026",
+      "courses": [
+        { "code": "CSC102", "name": "Data Structures", "grade": 78, "credits": 3 },
+        { "code": "ECO101", "name": "Economics", "grade": 72, "credits": 3 },
+        { "code": "ENG102", "name": "Advanced English", "grade": 82, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 2.7,
+      "semester": "Fall 2023",
+      "courses": [
+        { "code": "MAT201", "name": "Calculus", "grade": 68, "credits": 3 },
+        { "code": "STAT101", "name": "Statistics", "grade": 75, "credits": 3 },
+        { "code": "CSC201", "name": "Algorithms", "grade": 65, "credits": 3 }
+      ]
+    },
+    {
+      "id": "22-47807-2",
+      "name": "Saiful Alam",
+      "email": "saifulalamredon@gmail.com",
+      "gpa": 3.6,
+      "semester": "Spring 2023",
+      "courses": [
+        { "code": "PHI101", "name": "Philosophy", "grade": 90, "credits": 3 },
+        { "code": "SOC101", "name": "Sociology", "grade": 88, "credits": 3 },
+        { "code": "CSC103", "name": "Computer Organization", "grade": 84, "credits": 3 }
+      ]
+    }
+  ]
+}

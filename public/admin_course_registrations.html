@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registrations</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    button {
+      padding: 4px 8px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+    }
+    .approve { background-color: #028402; }
+    .reject { background-color: #b30000; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pending Course Registrations</h1>
+    <nav>
+      <a href="admin_dashboard.html">Home</a>
+      <a href="admin_students.html">Students</a>
+      <a href="admin_course_registrations.html">Enrollments</a>
+      <a href="admin_attendance.html">Attendance</a>
+      <a href="admin_gradebook.html">Grades</a>
+      <a href="admin_payments.html">Payments</a>
+      <a href="admin_parents.html">Parents</a>
+      
+      <a href="notices.html">Notices</a>
+      <a href="../api/logout.php">Logout</a>
+    </nav>
+  </header>
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="enrollBody"></tbody>
+    </table>
+  </div>
+  <script src="assets/js/admin_course_registrations.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Academic Results</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Student Academic Results</h1>
+    <nav>
+      <a href="teacher_dashboard.html">Dashboard</a>
+      <a href="teacher_gradebook.html">Gradebook</a>
+      <a href="teacher_timetable.html">Timetable</a>
+      <a href="../api/logout.php">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:0.6rem">
+      <input id="studentSearch" type="search" placeholder="Search student by name or email" style="flex:1;padding:8px;border-radius:6px;border:1px solid #e6eefc" />
+      <button id="searchBtn" class="small-icon">Search</button>
+    </div>
+
+    <div id="searchResults" style="margin-bottom:1rem"></div>
+
+    <div id="studentArea" class="hidden">
+      <h2 id="studentName">Student Name</h2>
+      <div style="display:flex;gap:1rem;align-items:center;margin-bottom:0.6rem">
+        <label>Semester: <select id="semesterFilter"><option value="">All</option></select></label>
+        <button id="refreshStudent" class="small-icon">⟳</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Grade</th>
+            <th>Feedback</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentGrades"></tbody>
+      </table>
+
+      <div style="margin-top:0.6rem;display:flex;gap:8px">
+        <button id="saveAll" class="action">Save All Changes</button>
+        <div id="gpaDisplay" style="margin-left:auto;align-self:center">GPA: -</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/teacher_student_results.js"></script>
+</body>
+</html>

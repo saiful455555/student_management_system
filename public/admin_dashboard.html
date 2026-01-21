@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+
+
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 0.8rem;
+    }
+    a.button {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      background-color: #004080;
+      color: white;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    a.button:hover {
+      background-color: #0059b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <nav>
+      <a href="admin_dashboard.html">Home</a>
+      <a href="admin_students.html">Students</a>
+      <a href="admin_course_registrations.html">Enrollments</a>
+      <a href="admin_attendance.html">Attendance</a>
+      <a href="admin_gradebook.html">Grades</a>
+      <a href="admin_payments.html">Payments</a>
+      <a href="admin_parents.html">Parents</a>
+  
+      <a href="notices.html">Notices</a>
+      <a href="../api/logout.php">Logout</a>
+    </nav>
+  </header>
+  <div class="container">
+    <div class="card-box">
+      <div class="stats-grid" id="adminStats">
+        <div class="stat-card">
+          <div class="stat-value" id="totalStudents">--</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+  
+        <div class="stat-card">
+          <div class="stat-value" id="recentAbsences">--</div>
+          <div class="stat-label">Recent Absences</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+        <div style="flex:1;min-width:280px">
+          <h3>Recent Activity</h3>
+          <ul class="activity-list" id="activityList"></ul>
+        </div>
+        <div style="width:260px">
+          <div style="margin-top:0.5rem">
+            <div style="margin-top:0.5rem;font-size:0.85rem;color:#6b7280">Last: <span id="lastUpdated">--</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> 
+  <!-- Floating refresh button (moved to bottom-right) -->
+  <button id="refreshBtn" class="floating-refresh" title="Refresh dashboard">⟳</button>
+  <script src="js/admin_dashboard.js"></script>
+</body>
+</html>

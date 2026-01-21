@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Reports</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Course Reports</h1>
+    <nav>
+      <a href="teacher_dashboard.html">Courses</a>
+      <a href="teacher_documents.html">Documents</a>
+      <a href="teacher_reports.html">Reports</a>
+      <a href="teacher_timetable.html">Timetable</a>
+      <a href="notes.html">Notes</a>
+      <a href="notices.html">Notices</a>
+    </nav>
+  </header>
+  <div class="container">
+    <label for="courseSelect">Select Course:</label>
+    <select id="courseSelect"></select>
+    <button id="loadReport">Load Report</button>
+    <p id="avgGrade"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Present</th>
+          <th>Absent</th>
+          <th>Excused</th>
+          <th>Total Classes</th>
+        </tr>
+      </thead>
+      <tbody id="reportBody"></tbody>
+    </table>
+  </div>
+  <script src="js/teacher_reports.js"></script>
+</body>
+</html>

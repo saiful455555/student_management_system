@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7faff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid white;
+      padding: 0.4rem 0.8rem;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    nav button:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #004080;
+    }
+    p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>About Us</h1>
+    <nav>
+      <button onclick="window.location.href='index.html'">Home</button>
+      <button onclick="window.location.href='login.html'">Login</button>
+      <button onclick="window.location.href='signup.html'">Sign Up</button>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Our Team</h2>
+    <p>This student management system was developed by a team of enthusiastic web technology students. The project demonstrates a complete MVC-based web application using PHP, MySQL, HTML, CSS, and JavaScript. It showcases key features such as user authentication, course registration, attendance tracking, grade management, timetable viewing, fee payment tracking, and document uploads.</p>
+    <p>The system is built as part of the Web Technologies course at the American International University Bangladesh (AIUB). It is intended as a learning tool to illustrate full-stack development concepts including client-server communication via AJAX, JSON data handling, and modern front-end design.</p>
+  </div>
+</body>
+</html>

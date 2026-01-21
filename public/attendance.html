@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Attendance</h1>
+    <nav>
+      <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button onclick="window.location.href='profile.html'">Profile</button>
+      <button onclick="window.location.href='courses.html'">Courses</button>
+      <button onclick="window.location.href='attendance.html'">Attendance</button>
+      <button onclick="window.location.href='gradebook.html'">Gradebook</button>
+      <button onclick="window.location.href='timetable.html'">Timetable</button>
+      <button onclick="window.location.href='payments.html'">Payments</button>
+      <button onclick="window.location.href='documents.html'">Documents</button>
+      <button onclick="window.location.href='notes.html'">Notes</button>
+      <button onclick="window.location.href='notices.html'">Notices</button>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Your Attendance Records</h2>
+    <div id="stats" class="stats-grid"></div>
+    <div class="message" id="attendanceMessage"></div>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search by course or date"/>
+      <select id="courseFilter"><option value="">All Courses</option></select>
+      <input type="date" id="dateFilter" />
+    </div>
+    <div id="loader" class="loader" style="height:10px;margin-bottom:1rem;background-size:200%"></div>
+    <p id="noResults" class="no-results" hidden>No attendance records found.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Course</th>
+          <th>Status</th>
+          <th>Excuse</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="modal" id="excuseModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Submit Excuse</h2>
+        <button class="close-btn" id="closeExcuseModal">&times;</button>
+      </div>
+      <p id="modalInfo"></p>
+      <textarea id="excuseText" rows="4" style="width:100%;border-radius:6px;padding:0.6rem;border:1px solid #e6eef9"></textarea>
+      <div style="display:flex;gap:0.5rem;margin-top:0.75rem">
+        <button id="submitExcuseBtn" class="btn-excuse">Submit</button>
+        <button id="cancelExcuse" class="btn-cancel" style="background:#ddd;border:0;padding:0.4rem 0.7rem;border-radius:6px">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/attendance.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Portal</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    input, select {
+      width: 100%;
+      padding: 5px;
+      margin-bottom: 8px;
+    }
+    button {
+      padding: 6px 12px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    button.delete {
+      background-color: #b30000;
+    }
+    #editParentSection {
+      display: none;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parent Portal</h1>
+    <nav>
+      <a href="admin_dashboard.html">Home</a>
+      <a href="admin_students.html">Students</a>
+      <a href="admin_course_registrations.html">Enrollments</a>
+      <a href="admin_attendance.html">Attendance</a>
+      <a href="admin_gradebook.html">Grades</a>
+      <a href="admin_payments.html">Payments</a>
+      <a href="admin_parents.html">Parents</a>
+     
+      <a href="notices.html">Notices</a>
+      <a href="../api/logout.php">Logout</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Add Parent</h2>
+    <div id="addParent">
+      <label for="studentSelect">Student</label>
+      <select id="studentSelect"></select>
+      <label for="parentName">Parent Name</label>
+      <input type="text" id="parentName" />
+      <label for="parentEmail">Parent Email</label>
+      <input type="text" id="parentEmail" />
+      <label for="parentPhone">Phone</label>
+      <input type="text" id="parentPhone" />
+      <button id="addParentBtn">Add Parent</button>
+    </div>
+    <h2>Existing Parents</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="parentsBody"></tbody>
+    </table>
+    <div id="editParentSection">
+      <h3>Edit Parent</h3>
+      <input type="hidden" id="editParentId" />
+      <label for="editStudentSelect">Student</label>
+      <select id="editStudentSelect"></select>
+      <label for="editParentName">Name</label>
+      <input type="text" id="editParentName" />
+      <label for="editParentEmail">Email</label>
+      <input type="text" id="editParentEmail" />
+      <label for="editParentPhone">Phone</label>
+      <input type="text" id="editParentPhone" />
+      <button id="saveParentBtn">Save</button>
+      <button id="cancelEditBtn">Cancel</button>
+    </div>
+  </div>
+  <script src="js/admin_parents.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Attendance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    select, input[type="date"] {
+      padding: 5px;
+      margin-right: 10px;
+    }
+    button {
+      padding: 6px 12px;
+      border: none;
+      background-color: #004080;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mark Attendance</h1>
+    <nav>
+      <a href="teacher_dashboard.html">Courses</a>
+      <a href="teacher_documents.html">Documents</a>
+      <a href="teacher_reports.html">Reports</a>
+      <a href="teacher_timetable.html">Timetable</a>
+      <a href="notes.html">Notes</a>
+      <a href="notices.html">Notices</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h2 id="courseTitle">Attendance</h2>
+    <label for="datePicker">Select Date:</label>
+    <input type="date" id="datePicker" />
+    <button id="loadBtn">Load</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Status</th>
+          <th>Excuse</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceBody">
+        <!-- rows -->
+      </tbody>
+    </table>
+    <button id="saveBtn" style="margin-top:1rem;">Save Attendance</button>
+  </div>
+  <script src="js/teacher_attendance.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetable</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7faff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid white;
+      padding: 0.4rem 0.8rem;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    nav button:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #004080;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 0.6rem;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    .message {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Timetable</h1>
+    <nav>
+      <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button onclick="window.location.href='profile.html'">Profile</button>
+      <button onclick="window.location.href='courses.html'">Courses</button>
+      <button onclick="window.location.href='attendance.html'">Attendance</button>
+      <button onclick="window.location.href='gradebook.html'">Gradebook</button>
+      <button onclick="window.location.href='timetable.html'">Timetable</button>
+      <button onclick="window.location.href='payments.html'">Payments</button>
+      <button onclick="window.location.href='documents.html'">Documents</button>
+      <button onclick="window.location.href='notes.html'">Notes</button>
+      <button onclick="window.location.href='notices.html'">Notices</button>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+  <div class="container">
+    <h2>Your Weekly Schedule</h2>
+    <div class="message" id="timetableMessage"></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Day</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Room</th>
+        </tr>
+      </thead>
+      <tbody id="timetableBody"></tbody>
+    </table>
+  </div>
+  <script src="js/timetable.js"></script>
+</body>
+</html>

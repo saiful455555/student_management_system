@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Documents</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f8ff;
+      margin: 0;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid white;
+      border-radius: 4px;
+    }
+    nav a:hover {
+      background-color: white;
+      color: #004080;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f0f5ff;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+    }
+    .controls{display:flex;gap:8px;align-items:center}
+    .review-text{width:100%;padding:6px;border-radius:6px;border:1px solid #e6eefc}
+    .badge-reviewed{background:#e6fff0;color:#0b6b2d;padding:4px 8px;border-radius:999px;font-weight:700}
+    .badge-pending{background:#fff4e6;color:#8a4b00;padding:4px 8px;border-radius:999px;font-weight:700}
+    button {
+      padding: 4px 8px;
+      margin-top: 4px;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Review Documents</h1>
+    <nav>
+      <a href="teacher_dashboard.html">Courses</a>
+      <a href="teacher_documents.html">Documents</a>
+      <a href="teacher_reports.html">Reports</a>
+      <a href="teacher_timetable.html">Timetable</a>
+      <a href="notes.html">Notes</a>
+      <a href="notices.html">Notices</a>
+    </nav>
+  </header>
+  <div class="container">
+    <div class="controls" style="margin-bottom:8px">
+      <input id="searchInput" type="search" placeholder="Search student, file or course" style="flex:1;padding:8px;border-radius:6px;border:1px solid #e6eefc" />
+      <select id="courseFilter" style="padding:8px;border-radius:6px;border:1px solid #e6eefc">
+        <option value="">All courses</option>
+      </select>
+      <button id="refreshBtn" class="small-icon">⟳</button>
+      <button id="exportJsonBtn" style="background:#2d6cdf">Export JSON</button>
+      <button id="viewJsonBtn" style="background:#6c757d">View JSON</button>
+      <button id="exportAllBtn" style="background:#0b8457">Export All Data</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>File</th>
+          <th>Description</th>
+          <th>Uploaded</th>
+          <th>Reviewed</th>
+          <th>Review</th>
+        </tr>
+      </thead>
+      <tbody id="docsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- JSON Preview Modal -->
+  <div id="jsonModal" style="display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center">
+    <div style="background:#fff;max-width:900px;margin:4rem auto;padding:1rem;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.2)">
+      <h3 style="margin-top:0">JSON Preview</h3>
+      <pre id="jsonContent" style="white-space:pre-wrap;max-height:60vh;overflow:auto;background:#f6f8ff;padding:12px;border-radius:6px;border:1px solid #e6eefc"></pre>
+      <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="downloadJsonFromModal">Download</button>
+        <button id="closeJsonModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/teacher_documents.js"></script>
+</body>
+</html>

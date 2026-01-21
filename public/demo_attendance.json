@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "attendance": [
+    { "id": 1, "date": "2026-01-19", "course_name": "Programming", "status": "Present", "excuse": "" },
+    { "id": 2, "date": "2026-01-19", "course_name": "Calculus", "status": "Absent", "excuse": "" },
+    { "id": 3, "date": "2026-01-20", "course_name": "English", "status": "Excused", "excuse": "Medical appointment" },
+    { "id": 4, "date": "2026-01-21", "course_name": "Data Structures", "status": "Present", "excuse": "" },
+    { "id": 5, "date": "2026-01-21", "course_name": "History", "status": "Absent", "excuse": "Family emergency" },
+    { "id": 6, "date": "2026-01-22", "course_name": "Programming", "status": "Present", "excuse": "" },
+    { "id": 7, "date": "2026-01-23", "course_name": "Chemistry", "status": "Absent", "excuse": "" },
+    { "id": 8, "date": "2026-01-24", "course_name": "Physics", "status": "Excused", "excuse": "Medical" },
+    { "id": 9, "date": "2026-01-25", "course_name": "Economics", "status": "Present", "excuse": "" },
+    { "id": 10, "date": "2026-01-26", "course_name": "Art", "status": "Absent", "excuse": "" }
+  ]
+}

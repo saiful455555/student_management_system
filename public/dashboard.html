@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header>
+    <h1>Student Dashboard</h1>
+    <nav>
+      <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+      <button onclick="window.location.href='profile.html'">Profile</button>
+      <button onclick="window.location.href='courses.html'">Courses</button>
+      <button onclick="window.location.href='attendance.html'">Attendance</button>
+      <button onclick="window.location.href='gradebook.html'">Gradebook</button>
+      <button onclick="window.location.href='timetable.html'">Timetable</button>
+      <button onclick="window.location.href='payments.html'">Payments</button>
+      <button onclick="window.location.href='documents.html'">Documents</button>
+      <button onclick="window.location.href='notes.html'">Notes</button>
+      <button onclick="window.location.href='notices.html'">Notices</button>
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="stats-grid" id="stats"></div>
+
+    <div class="controls">
+     
+      <input type="text" id="searchNameInput" placeholder="Search by name" />
+      <input type="text" id="searchSemesterInput" placeholder="Search by semester (e.g. Fall 2024)" />
+
+      <select id="sortSelect">
+        <!-- <option value="name">Sort by Name</option> -->
+        <option value="gpa">Sort by GPA (High to Low)</option>
+      </select>
+
+      
+      <select id="filterSemester">
+        <option value="">All Semesters</option>
+      </select>
+    </div>
+
+    <div class="upcoming-card card-box" style="margin-top:0.75rem;padding:0.75rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Upcoming Classes</h3>
+        <div>
+          <button id="upcomingRefresh" class="small-icon" title="Refresh schedule">⟳</button>
+        </div>
+      </div>
+      <ul class="upcoming-list" id="upcomingSchedule">
+        <li>Loading schedule…</li>
+      </ul>
+      <div style="margin-top:0.5rem"><a href="timetable.html">View full timetable</a></div>
+    </div>
+
+    <!-- Class details modal -->
+    <div class="modal" id="classModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="classModalName">Class Details</h2>
+          <button class="close-btn" id="closeClassModal">&times;</button>
+        </div>
+        <p id="classModalWhen"></p>
+        <p id="classModalRoom"></p>
+        <p id="classModalDesc"></p>
+        <div style="margin-top:0.75rem"><a href="timetable.html">View timetable</a></div>
+      </div>
+    </div>
+
+    <div id="loader" class="loader hidden" style="height:10px;margin-bottom:1rem;background-size:200%"></div>
+    <p id="noResults" class="no-results" hidden>No students found.</p>
+    <div class="card-grid" id="cardGrid"></div>
+  </div>
+
+  <!-- Modal for student details -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalName">Student Details</h2>
+        <button class="close-btn" id="closeModal">&times;</button>
+      </div>
+
+      <p id="modalEmail"></p>
+      <p><strong>Semester:</strong> <span id="modalSemester"></span></p>
+      <p><strong>GPA:</strong> <span id="modalGpa"></span></p>
+      <p><strong>Total Credits:</strong> <span id="modalCredits"></span></p>
+
+      <h3>Courses</h3>
+      <table id="coursesTable">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Course Name</th>
+            <th>Grade</th>
+            <th>Credits</th>
+            <th>Letter</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>Grade Distribution</h3>
+      <canvas id="gradeChart" class="chart"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
